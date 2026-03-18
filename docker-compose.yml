@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  node-api:
+    build: .
+    container_name: node-api-test
+    restart: always
+    ports:
+      - "3000:3000"
+    volumes:
+      # Map the local data.json file into the container.
+      # This ensures your stored data persists when the container shuts down.
+      - ./data.json:/usr/src/app/data.json
+    environment:
+      - PORT=3000
